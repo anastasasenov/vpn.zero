@@ -107,9 +107,6 @@ Command	Description:
 * Failed to open /dev/net/tun: Permission denied: Ensure you run the binary with sudo and that the tun kernel module is loaded (sudo modprobe tun).
 * Handshake hangs or times out: Verify that UDP port 4433 is allowed through the server's firewall (sudo ufw allow 4433/udp or iptables).
 * SSL_CTX_set_min_proto_version(DTLS1_3_VERSION) fails: Confirm that the binary is linked against OpenSSL 4.1.1 (OpenSSL_version(OPENSSL_VERSION) printed on the first log line) and not an older system OpenSSL 3.x library.
-If you would like to extend the project or documentation further, let me know if you want to add:
-* A Makefile and systemd service unit for automated builds and background deployment
-* NAT / IP Forwarding instructions (iptables / nftables) so clients can route general internet traffic through the VPN server
 
 
 ### Scheme
@@ -134,5 +131,4 @@ If you would like to extend the project or documentation further, let me know if
 ### Inspired By
 
 OpenVPN: Secure tunneling daemon ( https://github.com/openvpn/openvpn )
-* DTLS Keepalive / Heartbeat packets to maintain UDP NAT mappings during idle periods
 
