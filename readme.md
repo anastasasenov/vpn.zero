@@ -114,6 +114,7 @@ If you would like to extend the project or documentation further, let me know if
 
 ### Scheme
 
+text```
  --------------------                --------------------
 |          А         |              |          B         |
 | (IP: 192.168.1.10) |              | (IP: 192.168.1.20) |
@@ -127,7 +128,7 @@ If you would like to extend the project or documentation further, let me know if
             <--------->   tunnel   <--------->
                         (PQC UDP )
 
-
+```
 
 ### Inspired By
 
