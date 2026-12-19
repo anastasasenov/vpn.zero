@@ -114,6 +114,20 @@ If you would like to extend the project or documentation further, let me know if
 
 ### Scheme
 
+ --------------------                --------------------
+|          А         |              |          B         |
+| (IP: 192.168.1.10) |              | (IP: 192.168.1.20) |
+ --------------------                --------------------
+
+|   VPN itf (tun0)   |              |  VPN itf (tun0)    |
+|  ( IP: 10.0.0.1 )  |              |  ( IP: 10.0.0.2 )  |
+ --------------------                --------------------
+           |                                  |
+           |                                  |
+            <--------->   tunnel   <--------->
+                        (PQC UDP )
+
+
 
 ### Inspired By
 
