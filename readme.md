@@ -98,6 +98,8 @@ Command	Description:
 * Why SAS Verification Matters: Because Pure Zero-Configuration does not rely on a pre-shared key (PSK) or a pre-installed Certificate Authority (CA), an active Man-in-the-Middle (MITM) attacker on the local network could intercept the initial unauthenticated handshake. Comparing the 8-digit SAS derived from the TLS exporter (SSL_export_keying_material) binds the session to human verification - if the codes match on both endpoints, the handshake was not intercepted.
 * MTU Sizing (1350 bytes): The tun0 interface is configured with an MTU of 1350 bytes to leave sufficient headroom for DTLS 1.3 record headers, AEAD authentication tags (AES-256-GCM), UDP headers, and outer IPv4 headers without causing IP-level packet fragmentation on standard 1500-byte Ethernet LANs.
 * Memory Hygiene: Exported keying material buffers are scrubbed from RAM immediately after SAS computation using OPENSSL_cleanse(). For strict zero-disk security guarantees in production, disable unencrypted swap partitions (sudo swapoff -a).
+* tun0 vs. tap0: tun0 routes Layer 3 IP packets directly (ideal for Site-to-Site routing without broadcast overhead), whereas tap0 bridges Layer 2 Ethernet frames.
+* Wrapping encrypted traffic in UDP avoids "TCP-over-TCP" meltdown (retransmission storms) and seamlessly traverses NAT firewalls on both ends.
 
 
 ### Troubleshooting
@@ -108,5 +110,13 @@ Command	Description:
 If you would like to extend the project or documentation further, let me know if you want to add:
 * A Makefile and systemd service unit for automated builds and background deployment
 * NAT / IP Forwarding instructions (iptables / nftables) so clients can route general internet traffic through the VPN server
+
+
+### Scheme
+
+
+### Inspired By
+
+OpenVPN: Secure tunneling daemon ( https://github.com/openvpn/openvpn )
 * DTLS Keepalive / Heartbeat packets to maintain UDP NAT mappings during idle periods
 
